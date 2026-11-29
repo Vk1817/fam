@@ -236,8 +236,6 @@ body {
 #qualityModal .btn{margin-top:16px;background:#ef4444;color:white;border:none;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
 </style>
 
-<!-- Adsterra Popunder Ad -->
-<script data-cfasync="false" src="https://capitalhospitals.org/1/4c0dd798d742e1afef44d28d552661f9"></script>
 </head>
 <body>
 
@@ -266,13 +264,6 @@ body {
 
 <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
 
-<!-- Adsterra Smartlink Ad -->
-<div class="text-center mt-8 mb-6">
-  <a href="https://budgetezy.org/4/e6bb28d9fa3ab00f409dc44938f1ad1e" target="_blank" rel="noopener noreferrer"
-     style="display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:9999px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.3px;box-shadow:0 8px 20px rgba(37,99,235,.2);">
-    Explore Partner Link
-  </a>
-</div>
 <div id="qualityModal" class="hidden">
   <div class="modal-content">
     <h2>Select Quality</h2>
@@ -283,7 +274,7 @@ body {
 
 <script>
 // ── CRICKCAST FANCODE CONFIG ─────────────────────────────────────────
-const DATA_URL = "https://raw.githubusercontent.com/sayanpal514-hue/FANCODE-AUTO-UPDATED-PLAYLIST/refs/heads/main/fancode.json";
+const DATA_URL = "https://sportlink-fancode10.pages.dev/fan.json";
 const PLAYER_URL = "/fc-play.html?data=";
 const REFRESH_INTERVAL_MS = 60 * 1000;
 
@@ -306,7 +297,13 @@ function formatDate(time) {
 }
 
 function getEnglishStreams(match) {
-  return match.auto_streams && match.auto_streams.ENGLISH && match.auto_streams.ENGLISH.streams;
+  // Keep compatibility with the older auto_streams feed format.
+  const autoStreams = match.auto_streams && match.auto_streams.ENGLISH && match.auto_streams.ENGLISH.streams;
+  if (autoStreams && Object.keys(autoStreams).length) return autoStreams;
+
+  // New fan.json format: use the direct stream in streams.primary.
+  const primary = match.streams && match.streams.primary;
+  return primary ? { "Primary": primary } : {};
 }
 
 function renderMatches(matches) {
@@ -319,7 +316,7 @@ function renderMatches(matches) {
   matches.forEach((match, idx) => {
     const isLive = (match.status || "").toUpperCase() === "LIVE";
     const imageSrc = match.image || "https://www.fancode.com/skillup-uploads/cms-media/Cricket_Fallback_Old_match-card.jpg";
-    const category = match.event_category || "Sports";
+    const category = match.category || match.event_category || "Sports";
     const streams = getEnglishStreams(match);
     const hasStream = !!(streams && Object.keys(streams).length);
 
@@ -438,7 +435,5 @@ else setTheme(false);
 themeToggleBtn.addEventListener("click", () => setTheme(!document.body.classList.contains("light-mode")));
 </script>
 
-<!-- Adsterra Social Bar Ad -->
-<script data-cfasync="false" src="https://czernik.org/14/ecb8a5fb42645ee3fc693ae000978c3d"></script>
 </body>
 </html>
