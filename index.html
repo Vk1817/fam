@@ -126,13 +126,57 @@
       font-weight: 700
     }
 
-    .top-link {
-      border-color: #ef233c55;
-      background: #ef233c16
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 2px solid var(--line);
+      border-radius: 13px;
+      background: #101827;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease
+    }
+
+    .social-link svg {
+      width: 19px;
+      height: 19px;
+      flex: none;
+      fill: currentColor
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      background: #172235
+    }
+
+    .social-link.whatsapp {
+      border-color: #22c55e;
+      color: #4ade80
+    }
+
+    .social-link.instagram {
+      border-color: #e1306c;
+      color: #f472b6
+    }
+
+    .social-link.telegram {
+      border-color: #0ea5e9;
+      color: #38bdf8
     }
 
     .theme-btn:hover,
-    .top-link:hover {
+    .social-link:hover {
+      box-shadow: 0 5px 18px #0005
+    }
+
+    .theme-btn:hover {
       border-color: var(--red)
     }
 
@@ -622,6 +666,53 @@
         padding-right: 14px
       }
 
+      .topinner {
+        gap: 10px
+      }
+
+      .brand {
+        gap: 8px
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px
+      }
+
+      .brand-name {
+        font-size: 16px;
+        letter-spacing: 1px
+      }
+
+      .brand-sub {
+        font-size: 8px;
+        letter-spacing: 1.2px
+      }
+
+      .top-actions {
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end
+      }
+
+      .social-link {
+        min-height: 36px;
+        padding: 7px 8px;
+        gap: 5px;
+        border-radius: 10px;
+        font-size: 0
+      }
+
+      .social-link svg {
+        width: 19px;
+        height: 19px
+      }
+
+      .theme-btn {
+        padding: 9px 10px;
+        font-size: 10px
+      }
+
       .hero {
         align-items: start;
         flex-direction: column
@@ -638,10 +729,6 @@
 
       .thumb {
         height: 185px
-      }
-
-      .top-actions .top-link {
-        display: none
       }
 
       .player-head {
@@ -688,8 +775,27 @@
         </div>
       </a>
       <div class="top-actions">
-        <a class="top-link" href="https://t.me/addlist/6qALMSdKoVVkNWI1" target="_blank" rel="noopener noreferrer">✈
-          JOIN TELEGRAM</a>
+        <a class="social-link whatsapp" href="https://whatsapp.com/channel/0029Vb8SLviJENxuAOK4qx1U" target="_blank"
+          rel="noopener noreferrer" aria-label="Join CRICKCAST on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2a9.8 9.8 0 0 0-8.4 14.8L2.3 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.4A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.6-1.1.1-.2 0-.3 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6a9 9 0 0 0 3.5 3.1c1.3.6 1.8.7 2.4.6.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z" />
+          </svg>WhatsApp
+        </a>
+        <a class="social-link instagram" href="https://www.instagram.com/crickcast.live/" target="_blank"
+          rel="noopener noreferrer" aria-label="Follow CRICKCAST on Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.7-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z" />
+          </svg>Instagram
+        </a>
+        <a class="social-link telegram" href="https://t.me/+BMRZLxqFMctjMjU1" target="_blank" rel="noopener noreferrer"
+          aria-label="Join CRICKCAST on Telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M22 2 2.8 9.4c-1.3.5-1.3 1.3-.2 1.7l4.9 1.5 1.9 5.8c.2.7.5.8.9.3l2.7-2.6 5 3.7c.9.5 1.6.2 1.8-.9L23 3.5C23.3 2.2 22.6 1.7 22 2ZM9 12.2l9.6-6c.5-.3.9-.1.5.3l-7.9 7.2-.3 3.4L9 12.2Z" />
+          </svg>Telegram
+        </a>
         <button class="theme-btn" id="refreshBtn" type="button">↻ Refresh</button>
       </div>
     </div>
