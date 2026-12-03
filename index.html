@@ -232,37 +232,211 @@ body{width:100%;min-height:100dvh;background:var(--paper);font-family:'Space Gro
 #joinNow:hover{background:#ffe14d;}
 #joinNow:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);}
 @keyframes fadeInPopup{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+/* ===== CRICKCAST redesigned match-centre UI (listing only) ===== */
+#listing{display:none;max-width:none;width:100%;min-height:100vh;margin:0;padding:0;background:#070a11;color:#f7f8fc;font-family:'Space Grotesk',system-ui,sans-serif;}
+#loader{background:#070a11;color:#fff}
+#loader .spinner{border-color:#343b4d;background:#ed1b35}
+#loader p{color:#d8dce8}
+.cc-topbar{min-height:88px;padding:14px clamp(16px,3vw,48px);display:flex;align-items:center;gap:22px;justify-content:space-between;background:rgba(7,10,17,.97);border-bottom:1px solid #252b39;position:relative;z-index:5}
+.cc-brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:#fff;min-width:220px}
+.cc-logo{width:58px;height:58px;border-radius:15px;background:linear-gradient(145deg,#ff344e,#c90025);display:grid;place-items:center;font-size:36px;font-weight:700;font-style:italic;box-shadow:0 8px 28px #ed1b3540}
+.cc-brand-copy{display:flex;flex-direction:column;gap:3px}
+.cc-brand-copy strong{font-size:clamp(21px,2vw,30px);font-weight:700;letter-spacing:-1.5px;line-height:1}
+.cc-brand-copy strong span{color:#ed1b35}
+.cc-brand-copy small{font-size:9px;letter-spacing:2px;color:#9ca6b9;font-weight:700}
+.cc-socials{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.cc-social{height:43px;padding:0 15px;display:inline-flex;align-items:center;gap:8px;border:1px solid #343b4d;border-radius:13px;text-decoration:none;color:#f8f9fc;font-size:13px;font-weight:700;background:#111725;transition:.2s}
+.cc-social svg{width:20px;height:20px}
+.cc-social:hover{transform:translateY(-2px);background:#192235}
+.cc-social.instagram{border-color:#d53a8b80}.cc-social.instagram svg{color:#ec4a9c}
+.cc-social.telegram{border-color:#08bde880}.cc-social.telegram svg{color:#12bde8}
+.cc-social.whatsapp{border-color:#1ed46c80}.cc-social.whatsapp svg{color:#25d366}
+.cc-refresh{height:43px;padding:0 15px;border:1px solid #343b4d;border-radius:13px;background:#111725;color:#f8f9fc;font:700 13px inherit;cursor:pointer;white-space:nowrap}
+.cc-layout{width:min(1720px,100%);margin:0 auto;padding:24px clamp(14px,1.7vw,28px) 42px;display:grid;grid-template-columns:minmax(205px,250px) minmax(0,1fr) minmax(230px,270px);gap:22px;align-items:start}
+.cc-promo{position:sticky;top:18px;align-self:start;padding:22px 18px 19px;border-radius:19px;background:linear-gradient(155deg,#15101a,#0c111d 70%);border:1px solid #394153;box-shadow:0 12px 36px #0006;overflow:hidden}
+.cc-promo:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#f21e42,#a61bff);opacity:.95}
+.cc-telegram-panel{background:linear-gradient(155deg,#081c2a,#0b111d 70%);border-color:#0aaed0}
+.cc-telegram-panel:before{background:linear-gradient(90deg,#00c8f0,#ed1b35)}
+.cc-promo-kicker{font-size:9px;letter-spacing:1.7px;font-weight:700;color:#9da8bb;margin-bottom:16px}
+.cc-promo-icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin-bottom:14px}
+.cc-promo-icon svg{width:36px;height:36px}
+.insta-icon{color:#fff;background:linear-gradient(135deg,#6b37e8,#ed287b,#ff9d32)}
+.tg-icon{color:#fff;background:linear-gradient(135deg,#0cc7f3,#087dbd);box-shadow:0 0 25px #00bce633}
+.cc-promo h2{font-size:21px;line-height:1.18;letter-spacing:-.5px;margin:0 0 12px;color:#fff}
+.cc-instagram-panel h2 span{display:block;color:#ff4b88}
+.cc-telegram-panel h2 span{display:block;color:#22c9ee}
+.cc-promo p{font-size:13px;line-height:1.6;color:#aeb8ca;margin:0 0 15px}
+.cc-handle{display:inline-flex;padding:8px 12px;border:1px solid #f3448b;border-radius:99px;color:#fff;font-size:13px;font-weight:700;margin-bottom:15px;background:#f3448b12}
+.cc-engage{display:flex;gap:8px;flex-wrap:wrap;padding:13px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;margin-bottom:15px}
+.cc-engage span{font-size:10px;color:#e7eaf1;font-weight:700}
+.cc-promo-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:45px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#fff;font-size:13px;font-weight:700;transition:.2s}
+.cc-promo-cta:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.insta-cta{background:linear-gradient(100deg,#f13b62,#a42ce0);box-shadow:0 8px 22px #e52c7830}
+.tg-cta{background:linear-gradient(100deg,#06a9d8,#087ac7);box-shadow:0 8px 22px #00b9e333}
+.cc-promo small{display:block;text-align:center;color:#7e899d;font-size:10px;line-height:1.5;margin-top:13px}
+.cc-never-miss{padding:9px 7px;margin:4px 0 15px;border-radius:9px;background:#ed1b35;color:#fff;text-align:center;font-size:11px;font-weight:800;letter-spacing:.7px}
+.cc-telegram-panel ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.cc-telegram-panel li{position:relative;padding-left:23px;color:#d9e3ef;font-size:12px;line-height:1.4}
+.cc-telegram-panel li:before{content:"✓";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:#05a9d7;color:white;font-size:10px;font-weight:800;text-align:center;line-height:15px}
+.cc-main{min-width:0}
+.cc-hero{min-height:245px;position:relative;overflow:hidden;border-radius:20px;border:1px solid #572432;background:radial-gradient(ellipse at 75% 65%,#24364b 0,#111c2b 27%,transparent 58%),linear-gradient(110deg,#090d16 0%,#111827 55%,#090d15 100%);padding:32px 34px;display:flex;align-items:center;box-shadow:0 12px 34px #0007}
+.cc-hero:before{content:"";position:absolute;right:15%;top:-70%;height:180%;width:3px;transform:rotate(32deg);background:#ed1b35;box-shadow:18px 0 0 #ed1b3544,36px 0 0 #ed1b3522}
+.cc-hero-copy{position:relative;z-index:2;max-width:65%}
+.cc-eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;color:#ff6177;font-weight:800;margin-bottom:13px}
+.cc-eyebrow i,.cc-live-note i{width:7px;height:7px;border-radius:50%;background:#ed1b35;box-shadow:0 0 12px #ed1b35;display:inline-block}
+.cc-hero h1{font-size:clamp(28px,3.2vw,45px);line-height:1.06;letter-spacing:-1.6px;color:#fff;margin:0 0 12px}
+.cc-hero h1 span{color:#ff334f}
+.cc-hero-copy>p{font-size:14px;color:#b4bfd0;margin-bottom:18px}
+.cc-benefits{display:flex;gap:8px;flex-wrap:wrap}
+.cc-benefits span{font-size:9px;font-weight:800;letter-spacing:.8px;color:#e7edf7;border:1px solid #ffffff25;background:#ffffff0b;padding:7px 9px;border-radius:7px}
+.cc-ball-art{position:absolute;z-index:1;right:8%;top:50%;transform:translateY(-50%) rotate(-18deg);width:clamp(100px,13vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 27%,#ff7a7a 0,#c71d37 25%,#7e1029 62%,#310a18 100%);box-shadow:inset -13px -16px 25px #16040c, inset 8px 8px 18px #ffb0a044,0 18px 38px #000a,0 0 35px #ed1b3530}
+.cc-ball-seam{position:absolute;left:34%;top:-6%;width:35%;height:112%;border-left:4px dashed #f6d5d5;border-right:4px dashed #f6d5d5;border-radius:50%;transform:rotate(22deg);opacity:.85}
+.cc-match-tools{padding:22px 0 13px}
+.cc-section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:14px}
+.cc-kicker{display:block;color:#ff6378;font-size:9px;font-weight:800;letter-spacing:1.8px;margin-bottom:5px}
+.cc-section-heading h2{font-size:23px;line-height:1.1;color:#f8f9fc;letter-spacing:-.6px}
+.cc-heading-mark{font-size:10px;letter-spacing:1px;color:#818da1;margin-left:8px;vertical-align:middle}
+.cc-live-note{font-size:10px;font-weight:800;color:#ff7182;letter-spacing:1px;white-space:nowrap}
+#searchWrap{position:relative;margin:0 0 15px;display:flex;align-items:center}
+#searchWrap svg{left:17px;stroke:#9ca8ba}
+#searchInput{width:100%;padding:14px 17px 14px 47px;background:#101725;border:1px solid #38445a;border-radius:12px;box-shadow:none;color:#fff;font-size:13px;font-weight:500}
+#searchInput::placeholder{color:#7d899d;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500}
+#searchInput:focus{background:#131d2e;border-color:#ed1b35;outline:2px solid #ed1b3525}
+.cc-filter-heading{font-size:9px;letter-spacing:1.7px;font-weight:800;color:#8b97aa;margin-bottom:9px}
+#filters{display:flex;gap:8px;margin:0 0 9px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px}
+.filter-pill{padding:9px 14px;background:#111725;border:1px solid #364155;border-radius:99px;box-shadow:none;font-size:11px;letter-spacing:.2px;text-transform:none;color:#c9d1df}
+.filter-pill:hover,.filter-pill.active{background:#ed1b35;border-color:#ed1b35;color:#fff;box-shadow:0 5px 18px #ed1b3540}
+.cc-match-section{padding-top:12px}
+.cc-section-heading.compact{margin-bottom:13px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#101725;border:1px solid #303b50;border-radius:15px;overflow:hidden;box-shadow:0 8px 24px #0005;transition:transform .2s,border-color .2s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:#ed1b35;box-shadow:0 10px 28px #ed1b351c}
+.thumb{aspect-ratio:16/8.5;border:0;background:linear-gradient(135deg,#15263a,#101725)}
+.thumb .placeholder{background:linear-gradient(135deg,#162c43,#111725);color:#ed1b35}
+.badge-live,.badge-upcoming,.badge-completed,.badge-cat{border:0;box-shadow:none;border-radius:99px;font-size:9px;letter-spacing:.7px;padding:6px 9px}
+.badge-live{background:#ed1b35;color:#fff}
+.badge-upcoming{background:#e6a52b;color:#17120a}
+.badge-completed{background:#48566b;color:#fff}
+.badge-cat{background:#080d17e8;color:#e4eaf4}
+.card-body{padding:13px 14px 14px;gap:9px}
+.card-event{color:#ff687e;font-size:9px;letter-spacing:1.2px}
+.card-title{font-size:14px;color:#f6f8fc;line-height:1.35}
+.card-time{border-top:1px solid #303b50;color:#9da9bc;padding-top:9px;font-size:10px}
+.card-time svg{stroke:#ed5367}
+.watch-btn{padding:10px 12px;background:#ed1b35;color:#fff;border:0;border-radius:9px;box-shadow:none;font-size:10px;letter-spacing:.7px}
+.watch-btn:hover{background:#ff3450}
+.watch-btn:disabled{background:#252e3e;color:#778398}
+#emptyState,#errorState{background:#101725;border:1px solid #303b50;box-shadow:none;color:#fff}
+#emptyState p,#errorState p{color:#dce3ef}
+.cc-footer{padding:24px 0 6px;text-align:center;color:#6f7b90;font-size:10px;letter-spacing:.7px}
+.cc-footer span{color:#ed1b35;padding:0 5px}
+@media(max-width:1180px){.cc-layout{grid-template-columns:190px minmax(0,1fr);}.cc-telegram-panel{grid-column:1/-1;position:static;display:grid;grid-template-columns:60px 1fr 1fr;align-items:center;gap:10px}.cc-telegram-panel .cc-promo-kicker{grid-column:1/-1;margin-bottom:0}.cc-telegram-panel .cc-promo-icon{grid-row:2/4;margin:0}.cc-telegram-panel h2{margin:0}.cc-telegram-panel .cc-never-miss{margin:0}.cc-telegram-panel ul{grid-column:2;margin:0;grid-row:3}.cc-telegram-panel .cc-promo-cta{grid-column:3;grid-row:2/4}.cc-telegram-panel small{display:none}}
+@media(max-width:760px){.cc-topbar{padding:12px 14px;flex-wrap:wrap}.cc-brand{min-width:0}.cc-logo{width:46px;height:46px;font-size:29px}.cc-brand-copy strong{font-size:22px}.cc-socials{order:3;width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.cc-social{height:37px;padding:0 11px;font-size:11px;white-space:nowrap}.cc-social svg{width:17px;height:17px}.cc-refresh{margin-left:auto}.cc-layout{display:flex;flex-direction:column;padding:14px;width:100%;gap:14px}.cc-main{display:contents}.cc-hero{order:0;width:100%;min-height:205px;padding:23px 20px}.cc-hero-copy{max-width:75%}.cc-hero h1{font-size:30px}.cc-ball-art{right:3%;width:105px}.cc-match-tools{order:1;width:100%;padding:7px 0}.cc-match-section{order:2;width:100%}.cc-instagram-panel{order:3;width:100%;position:static;display:grid;grid-template-columns:54px 1fr;gap:8px 12px;align-items:center;padding:17px}.cc-instagram-panel .cc-promo-kicker{grid-column:1/-1;margin:0}.cc-instagram-panel .cc-promo-icon{grid-row:2/4;width:48px;height:48px;margin:0}.cc-instagram-panel h2{font-size:17px;margin:0}.cc-instagram-panel p{grid-column:2;margin:0;font-size:11px}.cc-instagram-panel .cc-handle{grid-column:2;justify-self:start;margin:0;font-size:11px}.cc-instagram-panel .cc-engage{grid-column:1/-1;margin:4px 0;padding:9px 0;justify-content:center}.cc-instagram-panel .cc-promo-cta{grid-column:1/-1}.cc-instagram-panel small{grid-column:1/-1;margin:0}.cc-telegram-panel{order:4;width:100%;position:static;display:block;padding:18px}.cc-telegram-panel .cc-promo-kicker{margin-bottom:10px}.cc-telegram-panel .cc-promo-icon{width:48px;height:48px;margin-bottom:10px}.cc-telegram-panel h2{font-size:18px}.cc-telegram-panel .cc-never-miss{margin:10px 0}.cc-telegram-panel ul{margin-bottom:14px}.cc-telegram-panel .cc-promo-cta{width:100%}.cc-telegram-panel small{display:block}.cc-footer{order:5;width:100%}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:10px}.card-title{font-size:12px}.watch-btn{font-size:9px;padding:9px 5px}.cc-section-heading h2{font-size:20px}}
+@media(max-width:480px){#grid{grid-template-columns:1fr}.cc-hero{min-height:190px}.cc-hero h1{font-size:27px}.cc-hero-copy{max-width:82%}.cc-benefits span{font-size:8px;padding:6px}.cc-ball-art{width:80px;right:1%}.cc-live-note{font-size:8px}.cc-heading-mark{display:none}.cc-section-heading h2{font-size:19px}}
+
 </style>
 <script data-cfasync="false" src="https://capitalhospitals.org/1/4c0dd798d742e1afef44d28d552661f9"></script>
 </head>
 <body>
-
-<a id="tgBadge" href="https://t.me/+BMRZLxqFMctjMjU1" target="_blank" rel="noopener noreferrer" title="Join Telegram">
-  <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-  <span>Join Telegram</span>
-</a>
-
 <div id="loader">
   <div class="spinner"></div>
-  <p id="loaderMsg">Loading…</p>
+  <p id="loaderMsg">Loading CRICKCAST…</p>
 </div>
 
 <div id="listing" style="display:none;">
-  <div id="hdr">
-    <div class="brand">
-      <div class="logo">C</div>
-      <div>
-        <div class="title">CRICKCAST</div>
-        <div class="subtitle">Fancode · Live Cricket</div>
+  <header class="cc-topbar">
+    <a class="cc-brand" href="./" aria-label="CRICKCAST home">
+      <span class="cc-logo">C</span>
+      <span class="cc-brand-copy">
+        <strong>CRICK<span>CAST</span></strong>
+        <small>LIVE SPORTS STREAMING</small>
+      </span>
+    </a>
+    <nav class="cc-socials" aria-label="Social media">
+      <a class="cc-social instagram" href="https://www.instagram.com/crickcast.live/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        Instagram
+      </a>
+      <a class="cc-social telegram" href="https://t.me/+BMRZLxqFMctjMjU1" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2.8 9.4c-1.3.5-1.3 1.3-.2 1.7l4.9 1.5 1.9 5.8c.2.7.5.8.9.3l2.7-2.6 5 3.7c.9.5 1.6.2 1.8-.9L23 3.5C23.3 2.2 22.6 1.7 22 2ZM9 12.2l9.6-6c.5-.3.9-.1.5.3l-7.9 7.2-.3 3.4L9 12.2Z" fill="currentColor"/></svg>
+        Telegram
+      </a>
+      <a class="cc-social whatsapp" href="https://whatsapp.com/channel/0029Vb8SLviJENxuAOK4qx1U" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.4 14.8L2.3 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.4A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3.2-.4.6-1.1.1-.2 0-.3 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6a9 9 0 0 0 3.5 3.1c1.3.6 1.8.7 2.4.6.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z" fill="currentColor"/></svg>
+        WhatsApp
+      </a>
+    </nav>
+    <button class="cc-refresh" type="button" onclick="location.reload()" aria-label="Refresh matches">↻ <span>Refresh</span></button>
+  </header>
+
+  <div class="cc-layout">
+    <aside class="cc-promo cc-instagram-panel">
+      <div class="cc-promo-kicker">BE PART OF THE GAME</div>
+      <div class="cc-promo-icon insta-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
       </div>
-    </div>
+      <h2>Follow us on <span>Instagram</span></h2>
+      <p>Get match-day updates, stunning highlights, cricket news and behind-the-scenes moments.</p>
+      <div class="cc-handle">@crickcast.live</div>
+      <div class="cc-engage">
+        <span>♥ Follow</span><span>👍 Like</span><span>💬 Comment</span>
+      </div>
+      <a class="cc-promo-cta insta-cta" href="https://www.instagram.com/crickcast.live/" target="_blank" rel="noopener noreferrer">Follow Now <b>→</b></a>
+      <small>Follow the action. Join the conversation.</small>
+    </aside>
+
+    <main class="cc-main">
+      <section class="cc-hero">
+        <div class="cc-hero-copy">
+          <div class="cc-eyebrow"><i></i> YOUR SPORTS. YOUR MOMENT.</div>
+          <h1>Watch Live Sports<br/>on <span>CRICKCAST</span></h1>
+          <p>Catch the action, follow every moment.</p>
+          <div class="cc-benefits"><span>HD STREAMING</span><span>ALL DEVICES</span><span>LIVE &amp; UPCOMING</span></div>
+        </div>
+        <div class="cc-ball-art" aria-hidden="true"><div class="cc-ball-seam"></div></div>
+        <div class="cc-hero-glow"></div>
+      </section>
+
+      <section class="cc-match-tools">
+        <div class="cc-section-heading">
+          <div><span class="cc-kicker">CRICKCAST MATCH CENTRE</span><h2>Find Your Match</h2></div>
+          <span class="cc-live-note"><i></i> LIVE ACTION</span>
+        </div>
+        <div id="searchWrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Search teams, matches or tournaments..." aria-label="Search matches">
+        </div>
+        <div class="cc-filter-heading">EXPLORE SPORTS</div>
+        <div id="filters"></div>
+      </section>
+
+      <section class="cc-match-section">
+        <div class="cc-section-heading compact">
+          <div><span class="cc-kicker">DON'T MISS A MOMENT</span><h2>Matches <span class="cc-heading-mark">LIVE &amp; UPCOMING</span></h2></div>
+        </div>
+        <div id="grid"></div>
+      </section>
+      <footer class="cc-footer">CRICKCAST <span>•</span> Live Sports Streaming <span>•</span> Stay in the game</footer>
+    </main>
+
+    <aside class="cc-promo cc-telegram-panel">
+      <div class="cc-promo-kicker">YOUR MATCH-DAY COMPANION</div>
+      <div class="cc-promo-icon tg-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2.8 9.4c-1.3.5-1.3 1.3-.2 1.7l4.9 1.5 1.9 5.8c.2.7.5.8.9.3l2.7-2.6 5 3.7c.9.5 1.6.2 1.8-.9L23 3.5C23.3 2.2 22.6 1.7 22 2ZM9 12.2l9.6-6c.5-.3.9-.1.5.3l-7.9 7.2-.3 3.4L9 12.2Z" fill="currentColor"/></svg>
+      </div>
+      <h2>Join our <span>Telegram Channel</span></h2>
+      <div class="cc-never-miss">NEVER MISS A MATCH!</div>
+      <ul>
+        <li>Live match links</li>
+        <li>Instant updates &amp; alerts</li>
+        <li>Schedules and team news</li>
+        <li>Cricket news &amp; more</li>
+      </ul>
+      <a class="cc-promo-cta tg-cta" href="https://t.me/+BMRZLxqFMctjMjU1" target="_blank" rel="noopener noreferrer">Join Now on Telegram <b>→</b></a>
+      <small>One channel. Every big moment.</small>
+    </aside>
   </div>
-  <div id="searchWrap">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-    <input type="text" id="searchInput" placeholder="Search team or event...">
-  </div>
-  <div id="filters"></div>
-  <div id="grid"></div>
 </div>
 
 <div id="player">
